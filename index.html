@@ -1,0 +1,3673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#9D2235">
+  <meta name="description" content="OwlReuse 2.0 — Temple University's AI-Powered Student Marketplace. Smart course matching, AI photo listing copilot, and safe campus exchange zones.">
+  <title>OwlReuse 2.0 · AI-Powered Campus Marketplace | Temple University</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --temple-cherry: #9D2235;
+      --temple-cherry-dark: #781525;
+      --temple-cherry-light: #C02E44;
+      --temple-cherry-50: #FFF1F3;
+      --temple-cherry-100: #FFE4E8;
+      --temple-cherry-glow: rgba(157, 34, 53, 0.25);
+      --temple-black: #1A1A1A;
+      --temple-gold: #D4AF37;
+      --temple-sand: #F7F5F0;
+      
+      --gray-50: #F8FAFC;
+      --gray-100: #F1F5F9;
+      --gray-200: #E2E8F0;
+      --gray-300: #CBD5E1;
+      --gray-400: #94A3B8;
+      --gray-500: #64748B;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1E293B;
+      --gray-900: #0F172A;
+      
+      --emerald-500: #10B981;
+      --emerald-600: #059669;
+      --emerald-50: #ECFDF5;
+      --emerald-100: #D1FAE5;
+      
+      --indigo-500: #6366F1;
+      --indigo-600: #4F46E5;
+      --indigo-50: #EEF2FF;
+      
+      --amber-500: #F59E0B;
+      --amber-600: #D97706;
+      --amber-50: #FFFBEB;
+      
+      --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.12), 0 4px 8px -2px rgba(15, 23, 42, 0.04);
+      --shadow-xl: 0 24px 38px -6px rgba(15, 23, 42, 0.16), 0 8px 16px -4px rgba(15, 23, 42, 0.06);
+      --shadow-cherry: 0 8px 24px -4px rgba(157, 34, 53, 0.35);
+      
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --radius-full: 9999px;
+      
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #F8F9FA;
+      color: var(--gray-800);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: var(--transition);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Presentation Demo Ribbon */
+    .demo-bar {
+      background: linear-gradient(90deg, #1A1A1A 0%, #2A1118 50%, #1A1A1A 100%);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .demo-bar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(157, 34, 53, 0.5);
+      border: 1px solid rgba(255, 100, 120, 0.4);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #FFDEE3;
+    }
+    .demo-bar-badge span.pulse-dot {
+      width: 6px;
+      height: 6px;
+      background: #10B981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10B981;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .demo-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .demo-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 6px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .demo-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-1px);
+    }
+    .demo-btn.active-demo {
+      background: var(--temple-cherry);
+      border-color: #FF8596;
+      box-shadow: 0 0 12px rgba(157, 34, 53, 0.6);
+    }
+
+    /* Main Navigation Header */
+    header.main-header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky;
+      top: 36px;
+      z-index: 990;
+      box-shadow: var(--shadow-xs);
+    }
+    .nav-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .temple-owl-mark {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--temple-cherry) 0%, var(--temple-cherry-dark) 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px var(--temple-cherry-glow);
+      position: relative;
+    }
+    .temple-owl-mark svg {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+    }
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title h1 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      color: var(--gray-900);
+      line-height: 1.1;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .brand-title h1 span.cherry {
+      color: var(--temple-cherry);
+    }
+    .brand-title h1 span.ai-tag {
+      font-size: 11px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #4F46E5, #9D2235);
+      color: white;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-left: 6px;
+      letter-spacing: 0.3px;
+    }
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray-500);
+      letter-spacing: 0.2px;
+    }
+
+    /* Campus Switcher Pill */
+    .campus-selector-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-700);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .campus-selector-pill:hover {
+      background: #FFFFFF;
+      border-color: var(--temple-cherry);
+      box-shadow: var(--shadow-sm);
+    }
+    .campus-selector-pill .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--temple-cherry);
+    }
+
+    /* Header Nav links */
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-600);
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+    .nav-btn-link:hover, .nav-btn-link.active {
+      color: var(--temple-cherry);
+      background: var(--temple-cherry-50);
+    }
+    .nav-btn-link .badge-count {
+      background: var(--temple-cherry-100);
+      color: var(--temple-cherry);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: var(--radius-full);
+    }
+    .btn-sell-ai {
+      background: linear-gradient(135deg, var(--temple-cherry) 0%, #B82239 50%, #E11D48 100%);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-cherry);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-sell-ai:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -4px rgba(157, 34, 53, 0.45);
+    }
+    .btn-sell-ai::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(60deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+      transform: rotate(30deg);
+      animation: shimmer 4s infinite;
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%) rotate(30deg); }
+      100% { transform: translateX(100%) rotate(30deg); }
+    }
+
+    .user-profile-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 6px;
+      background: var(--gray-100);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-700);
+      cursor: pointer;
+    }
+    .user-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--temple-black);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      border: 2px solid #FFFFFF;
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Main Container */
+    main.main-content {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Hero Banner Component */
+    .hero-banner {
+      background: linear-gradient(135deg, #1A1A1A 0%, #2A1016 60%, #151515 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 40px 48px;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(157, 34, 53, 0.35) 0%, transparent 70%);
+      top: -120px;
+      right: -80px;
+      pointer-events: none;
+    }
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, transparent 70%);
+      bottom: -60px;
+      left: 10%;
+      pointer-events: none;
+    }
+    .hero-text {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #FF8A9A;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1.2px;
+      margin-bottom: 16px;
+      color: #FFFFFF;
+    }
+    .hero-title span.highlight {
+      background: linear-gradient(120deg, #FFFFFF 0%, #FFA8B5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: 16px;
+      color: #CBD5E1;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      max-width: 580px;
+    }
+    .hero-quick-search {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    }
+    .hero-quick-search .search-icon {
+      margin-left: 14px;
+      color: var(--gray-400);
+      display: flex;
+    }
+    .hero-quick-search input {
+      border: none;
+      padding: 10px 8px;
+      font-size: 15px;
+      color: var(--gray-900);
+      width: 100%;
+      font-weight: 500;
+    }
+    .hero-quick-search input::placeholder {
+      color: var(--gray-400);
+    }
+    .hero-quick-search .quick-search-btn {
+      background: var(--temple-cherry);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+    .hero-quick-search .quick-search-btn:hover {
+      background: var(--temple-cherry-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Right Card / Live Impact Ticker */
+    .hero-feature-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .feature-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 14px;
+    }
+    .feature-card-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .feature-badge-live {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34D399;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .stat-box {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .stat-number {
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFFFFF;
+      font-family: 'Space Grotesk', sans-serif;
+      margin-bottom: 2px;
+    }
+    .stat-number.cherry {
+      color: #FF8596;
+    }
+    .stat-number.green {
+      color: #34D399;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #94A3B8;
+      font-weight: 500;
+    }
+    .ai-smart-chip-preview {
+      background: rgba(79, 70, 229, 0.15);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: #E0E7FF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ai-chip-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .ai-chip-action {
+      background: #4F46E5;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Course & Academic Scope Hierarchy Navigator */
+    .scope-navigator {
+      background: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 22px 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .scope-nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .scope-title-area h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gray-900);
+      letter-spacing: -0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .scope-title-area p {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-top: 2px;
+    }
+    .scope-quick-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .scope-trail-badge {
+      background: var(--temple-cherry-50);
+      border: 1px solid var(--temple-cherry-100);
+      color: var(--temple-cherry);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scope-dropdown-row {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1.3fr auto;
+      gap: 16px;
+      align-items: flex-end;
+    }
+    .scope-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .scope-field-group label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray-700);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .scope-field-group label span.step-num {
+      width: 18px;
+      height: 18px;
+      background: var(--gray-200);
+      color: var(--gray-700);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+    }
+    .scope-select-wrap {
+      position: relative;
+    }
+    .scope-select-wrap select {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 10px;
+      padding: 10px 36px 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-800);
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .scope-select-wrap select:focus {
+      border-color: var(--temple-cherry);
+      box-shadow: 0 0 0 3px var(--temple-cherry-glow);
+    }
+    .scope-select-wrap .select-arrow {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--gray-500);
+      display: flex;
+    }
+    .btn-reset-filters {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      color: var(--gray-700);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 42px;
+    }
+    .btn-reset-filters:hover {
+      background: var(--gray-200);
+      color: var(--gray-900);
+    }
+
+    /* Category Chips Carousel */
+    .categories-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 24px;
+      scrollbar-width: none;
+    }
+    .categories-bar::-webkit-scrollbar {
+      display: none;
+    }
+    .cat-pill {
+      background: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      padding: 9px 18px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-700);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+    .cat-pill:hover {
+      border-color: var(--gray-400);
+      transform: translateY(-1px);
+    }
+    .cat-pill.active {
+      background: var(--temple-black);
+      border-color: var(--temple-black);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+    .cat-pill .cat-count {
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    /* Section Header and Controls */
+    .feed-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .feed-stats h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gray-900);
+      letter-spacing: -0.5px;
+    }
+    .feed-stats p {
+      font-size: 13px;
+      color: var(--gray-500);
+    }
+    .feed-filter-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sort-select {
+      background: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 8px 30px 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-700);
+      cursor: pointer;
+    }
+    .btn-toggle-view {
+      background: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-600);
+    }
+    .btn-toggle-view.active {
+      background: var(--gray-900);
+      color: #FFFFFF;
+      border-color: var(--gray-900);
+    }
+
+    /* Product Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 1200px) {
+      .products-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Modern Product Card */
+    .product-card {
+      background: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gray-300);
+    }
+    .card-photo-wrapper {
+      position: relative;
+      height: 215px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+    .card-photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .product-card:hover .card-photo-wrapper img {
+      transform: scale(1.04);
+    }
+    .card-badges-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 2;
+    }
+    .badge-condition {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      color: var(--gray-800);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      box-shadow: var(--shadow-xs);
+    }
+    .badge-ai-verified {
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.4);
+    }
+    .badge-deal {
+      background: var(--temple-cherry);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-heart-save {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-600);
+      z-index: 2;
+      box-shadow: var(--shadow-xs);
+      transition: var(--transition);
+    }
+    .btn-heart-save:hover {
+      background: #FFFFFF;
+      transform: scale(1.1);
+      color: var(--temple-cherry);
+    }
+    .btn-heart-save.saved {
+      color: var(--temple-cherry);
+      background: #FFFFFF;
+    }
+    .btn-heart-save svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-academic-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--temple-cherry);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gray-900);
+      line-height: 1.35;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 40px;
+    }
+    .card-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .price-value {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--gray-900);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .price-retail-compare {
+      font-size: 11px;
+      color: var(--emerald-600);
+      font-weight: 700;
+      background: var(--emerald-50);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .card-footer-meta {
+      margin-top: auto;
+      border-top: 1px solid var(--gray-100);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--gray-500);
+    }
+    .seller-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+    .seller-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gray-200);
+      color: var(--gray-800);
+      font-size: 9px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .location-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--gray-500);
+    }
+
+    /* Campus Safe Meetup CTA Banner */
+    .safe-exchange-banner {
+      background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+      border: 1px solid #BBF7D0;
+      border-radius: var(--radius-lg);
+      padding: 26px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .safe-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .safe-shield-icon {
+      width: 48px;
+      height: 48px;
+      background: #10B981;
+      color: white;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    .safe-banner-text h4 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #065F46;
+      margin-bottom: 4px;
+    }
+    .safe-banner-text p {
+      font-size: 14px;
+      color: #047857;
+    }
+    .btn-explore-safe-map {
+      background: #065F46;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .btn-explore-safe-map:hover {
+      background: #044E39;
+      transform: translateY(-2px);
+    }
+
+    /* Modal Framework */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 1050;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-window {
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-xl);
+      position: relative;
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.show .modal-window {
+      transform: scale(1) translateY(0);
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gray-100);
+      color: var(--gray-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: var(--transition);
+    }
+    .modal-close-btn:hover {
+      background: var(--gray-200);
+      color: var(--gray-900);
+    }
+
+    /* Product Detail View Modal */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 32px;
+      padding: 32px;
+    }
+    @media (max-width: 768px) {
+      .detail-grid { grid-template-columns: 1fr; padding: 20px; }
+    }
+    .detail-media-area {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .detail-main-img {
+      width: 100%;
+      height: 380px;
+      border-radius: 16px;
+      object-fit: cover;
+      background: #E2E8F0;
+    }
+    .ai-price-breakdown-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .breakdown-header {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .price-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .price-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .price-row-item strong {
+      font-weight: 700;
+    }
+    .price-row-item.highlight {
+      color: var(--temple-cherry);
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .detail-info-area {
+      display: flex;
+      flex-direction: column;
+    }
+    .detail-breadcrumbs {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--temple-cherry);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .detail-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--gray-900);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .detail-price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .detail-price {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--gray-900);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .detail-condition-tag {
+      background: var(--gray-100);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray-700);
+    }
+    .detail-desc {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .seller-profile-card {
+      background: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .seller-card-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--temple-cherry);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .seller-card-info h5 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gray-900);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .seller-card-info p {
+      font-size: 12px;
+      color: var(--gray-500);
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+    }
+    .btn-contact-seller {
+      flex: 2;
+      background: var(--temple-cherry);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-cherry);
+    }
+    .btn-contact-seller:hover {
+      background: var(--temple-cherry-dark);
+      transform: translateY(-1px);
+    }
+    .btn-make-offer {
+      flex: 1;
+      background: #FFFFFF;
+      border: 1.5px solid var(--gray-300);
+      color: var(--gray-800);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 14px;
+      border-radius: 12px;
+    }
+    .btn-make-offer:hover {
+      border-color: var(--gray-500);
+      background: var(--gray-50);
+    }
+
+    /* THE SHOWSTOPPER: OwlVision AI Listing Copilot Modal */
+    .ai-copilot-window {
+      max-width: 960px;
+    }
+    .ai-copilot-header {
+      background: linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #4F46E5 100%);
+      color: #FFFFFF;
+      padding: 24px 32px;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .ai-copilot-header::after {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -20px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+    }
+    .ai-copilot-header h2 {
+      font-size: 24px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ai-copilot-header p {
+      font-size: 14px;
+      color: #C7D2FE;
+      margin-top: 4px;
+    }
+
+    .copilot-content {
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 28px;
+    }
+    @media (max-width: 800px) {
+      .copilot-content { grid-template-columns: 1fr; }
+    }
+
+    /* Left Side: Upload & HUD Scanner */
+    .upload-hud-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .dropzone-box {
+      border: 2px dashed var(--indigo-500);
+      background: var(--indigo-50);
+      border-radius: 16px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .dropzone-box:hover {
+      background: #E0E7FF;
+      border-color: var(--indigo-600);
+    }
+    .dropzone-preview-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    /* Animated Laser Scan Beam */
+    .laser-scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #38BDF8, #818CF8, #38BDF8, transparent);
+      box-shadow: 0 0 16px 4px rgba(56, 189, 248, 0.8);
+      top: 0;
+      display: none;
+      z-index: 5;
+    }
+    @keyframes laserScan {
+      0% { top: 0%; opacity: 0.8; }
+      50% { top: 96%; opacity: 1; }
+      100% { top: 0%; opacity: 0.8; }
+    }
+    .scanning .laser-scan-line {
+      display: block;
+      animation: laserScan 2s ease-in-out infinite;
+    }
+
+    /* Demo Presets Bar */
+    .demo-presets-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+    .preset-chips-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .preset-chip-btn {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-700);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+    .preset-chip-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--indigo-500);
+      color: var(--indigo-600);
+      transform: translateX(3px);
+    }
+
+    /* Live Telemetry Log Terminal */
+    .telemetry-terminal {
+      background: #0F172A;
+      color: #38BDF8;
+      font-family: monospace;
+      font-size: 11px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      height: 110px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border: 1px solid #1E293B;
+    }
+    .telemetry-terminal .log-line {
+      line-height: 1.4;
+      opacity: 0.9;
+    }
+    .telemetry-terminal .log-line.success {
+      color: #34D399;
+    }
+    .telemetry-terminal .log-line.highlight {
+      color: #F43F5E;
+    }
+
+    /* Right Side: Generated Listing Form */
+    .copilot-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .form-group-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray-700);
+    }
+    .form-field input, .form-field select, .form-field textarea {
+      background: #FFFFFF;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--gray-900);
+      transition: var(--transition);
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: var(--indigo-600);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+    .form-field textarea {
+      resize: vertical;
+      min-height: 80px;
+      line-height: 1.5;
+    }
+
+    /* AI Price Intelligence Widget in Form */
+    .ai-price-widget {
+      background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+      border: 1px solid #C7D2FE;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ai-price-widget-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--indigo-600);
+    }
+    .ai-price-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ai-price-slider-row input[type=range] {
+      flex: 1;
+      accent-color: var(--indigo-600);
+    }
+    .ai-price-display {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--indigo-600);
+      font-family: 'Space Grotesk', sans-serif;
+      min-width: 60px;
+      text-align: right;
+    }
+
+    .btn-publish-listing {
+      background: linear-gradient(135deg, var(--temple-cherry) 0%, #BE123C 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-cherry);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .btn-publish-listing:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -4px rgba(157, 34, 53, 0.45);
+    }
+
+    /* Safe Exchange Interactive Map Modal */
+    .safe-map-window {
+      max-width: 900px;
+      padding: 28px;
+    }
+    .safe-map-header {
+      margin-bottom: 20px;
+    }
+    .safe-map-header h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gray-900);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .safe-map-header p {
+      font-size: 13px;
+      color: var(--gray-500);
+    }
+    .map-container-mock {
+      background: #E8ECEF;
+      border: 1px solid var(--gray-300);
+      border-radius: 16px;
+      height: 380px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .map-svg-canvas {
+      width: 100%;
+      height: 100%;
+    }
+    .map-pin-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: #FFFFFF;
+      border: 2px solid var(--emerald-600);
+      color: var(--emerald-600);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 10;
+    }
+    .map-pin-btn:hover, .map-pin-btn.active {
+      background: var(--emerald-600);
+      color: #FFFFFF;
+      transform: translate(-50%, -50%) scale(1.1);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+    }
+
+    .safe-spot-details-panel {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .spot-info-left h5 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 3px;
+    }
+    .spot-info-left p {
+      font-size: 12px;
+      color: var(--gray-600);
+    }
+    .spot-amenities {
+      display: flex;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--emerald-600);
+      font-weight: 700;
+    }
+
+    /* Floating OwlBot AI Assistant */
+    .owlbot-floating-trigger {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: linear-gradient(135deg, var(--temple-cherry) 0%, #1A1A1A 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-full);
+      padding: 12px 20px 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(157, 34, 53, 0.4);
+      z-index: 900;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .owlbot-floating-trigger:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 36px rgba(157, 34, 53, 0.5);
+    }
+    .owlbot-avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--temple-cherry);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .owlbot-label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* OwlBot Chat Window */
+    .owlbot-chat-window {
+      position: fixed;
+      bottom: 90px;
+      right: 28px;
+      width: 380px;
+      height: 520px;
+      background: #FFFFFF;
+      border-radius: 20px;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--gray-200);
+      z-index: 950;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .owlbot-chat-window.open {
+      display: flex;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .owlbot-chat-header {
+      background: linear-gradient(135deg, var(--temple-cherry) 0%, var(--temple-cherry-dark) 100%);
+      color: #FFFFFF;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .owlbot-header-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .owlbot-header-info h4 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .owlbot-header-info p {
+      font-size: 11px;
+      color: #FFCCD3;
+    }
+    .owlbot-messages-area {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #F8FAFC;
+    }
+    .chat-bubble {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .chat-bubble.bot {
+      background: #FFFFFF;
+      color: var(--gray-800);
+      border: 1px solid var(--gray-200);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+    .chat-bubble.user {
+      background: var(--temple-cherry);
+      color: #FFFFFF;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+    .owlbot-quick-prompts {
+      padding: 8px 12px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .quick-prompt-chip {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray-700);
+      padding: 4px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .quick-prompt-chip:hover {
+      background: var(--temple-cherry-50);
+      color: var(--temple-cherry);
+      border-color: var(--temple-cherry-100);
+    }
+    .owlbot-input-bar {
+      padding: 12px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      gap: 8px;
+    }
+    .owlbot-input-bar input {
+      flex: 1;
+      border: 1px solid var(--gray-300);
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+    .owlbot-send-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--temple-cherry);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Live In-App Messenger Drawer (Contacting Seller) */
+    .messenger-drawer {
+      position: fixed;
+      top: 0;
+      right: -450px;
+      width: 420px;
+      height: 100vh;
+      background: #FFFFFF;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+      z-index: 1060;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .messenger-drawer.open {
+      right: 0;
+    }
+    .drawer-header {
+      padding: 18px 20px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-seller-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .drawer-seller-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--temple-cherry);
+      color: white;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .drawer-item-summary {
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .summary-thumbnail {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .summary-text h6 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-900);
+      line-height: 1.2;
+    }
+    .summary-text p {
+      font-size: 12px;
+      color: var(--temple-cherry);
+      font-weight: 800;
+    }
+    .drawer-chat-feed {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #F8FAFC;
+    }
+    .drawer-quick-replies {
+      padding: 10px 16px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quick-reply-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gray-400);
+      text-transform: uppercase;
+    }
+    .quick-reply-options {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .btn-quick-reply {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: var(--gray-700);
+      white-space: nowrap;
+    }
+    .btn-quick-reply:hover {
+      background: var(--temple-cherry-50);
+      color: var(--temple-cherry);
+    }
+    .drawer-input-area {
+      padding: 14px 20px;
+      border-top: 1px solid var(--gray-200);
+      background: #FFFFFF;
+      display: flex;
+      gap: 10px;
+    }
+    .drawer-input-area input {
+      flex: 1;
+      border: 1px solid var(--gray-300);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .drawer-send-btn {
+      background: var(--temple-cherry);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 0 16px;
+      border-radius: 10px;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2000;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-msg {
+      background: var(--gray-900);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-xl);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    footer.main-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--gray-200);
+      padding: 40px 24px;
+      margin-top: auto;
+    }
+    .footer-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--gray-500);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Demo Presentation Bar for Challenge Reviewers -->
+  <aside class="demo-bar" aria-label="Demo Bar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="demo-bar-badge">
+        <span class="pulse-dot"></span>
+        Temple AI Challenge 2026
+      </div>
+      <span style="color:#CBD5E1;font-size:12px;" class="hide-mobile">Final Working Prototype · Evaluator Controls</span>
+    </div>
+    <div class="demo-actions">
+      <button class="demo-btn" onclick="triggerAIDemoScan()" title="Trigger AI Camera Scanning HUD">
+        <span>✨</span> AI Photo Copilot Demo
+      </button>
+      <button class="demo-btn" onclick="triggerOwlBotDemo()" title="Open OwlBot Course Matcher">
+        <span>🤖</span> OwlBot Syllabus Matcher
+      </button>
+      <button class="demo-btn" onclick="openSafeZoneMap()" title="Show Interactive Temple Safe Meetup Map">
+        <span>🗺️</span> Campus Safe-Zones Map
+      </button>
+      <button class="demo-btn" onclick="resetDemoData()" title="Reset mock data to clean state">
+        <span>↺</span> Reset Data
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Navigation Header -->
+  <header class="main-header">
+    <div class="nav-container">
+      <div class="logo-group">
+        <a href="#/" class="temple-owl-mark" aria-label="OwlReuse Home">
+          <!-- Stylized Owl Icon -->
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm-5.5 12c.83-2.33 3-4 5.5-4s4.67 1.67 5.5 4h-11z"/>
+            <circle cx="9" cy="8" r="1.5" fill="#9D2235"/>
+            <circle cx="15" cy="8" r="1.5" fill="#9D2235"/>
+          </svg>
+        </a>
+        <div class="brand-title">
+          <h1>Owl<span class="cherry">Reuse</span> <span class="ai-tag">AI 2.0</span></h1>
+          <span class="brand-subtitle">Temple University Student Marketplace</span>
+        </div>
+      </div>
+
+      <!-- Campus Switcher Pill -->
+      <div class="campus-selector-pill" onclick="openCampusModal()" title="Switch Temple Campus Hub">
+        <span class="pill-dot"></span>
+        <span id="active-campus-label">Main Campus (Philly)</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+
+      <!-- Navigation Actions -->
+      <nav class="header-links">
+        <a href="#/" class="nav-btn-link active" onclick="setCategory('All Finds')">
+          <span>Explore</span>
+        </a>
+        <button class="nav-btn-link" onclick="openSafeZoneMap()">
+          <span>🛡️ Safe Zones</span>
+        </button>
+        <button class="nav-btn-link" onclick="toggleSavedModal()">
+          <span>♡ Saved</span>
+          <span class="badge-count" id="saved-badge">0</span>
+        </button>
+        <button class="btn-sell-ai" onclick="openAICopilotModal()">
+          <span>✨</span> Sell with AI Copilot
+        </button>
+        <div class="user-profile-badge" title="Temple Verified Student ID">
+          <div class="user-avatar">JI</div>
+          <span class="hide-mobile">Johnny I.</span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main App Body -->
+  <main class="main-content" id="main-view">
+    
+    <!-- Hero Banner Component -->
+    <section class="hero-banner">
+      <div class="hero-text">
+        <div class="hero-tag">
+          <span>⚡ For Owls. By Owls. Powered by AI.</span>
+        </div>
+        <h2 class="hero-title">
+          Campus reuse, <br>
+          <span class="highlight">reimagined with AI.</span>
+        </h2>
+        <p class="hero-desc">
+          Find used textbooks for your exact Temple courses, grab dorm essentials from graduating Owls, and arrange safe, 100% verified campus meetups.
+        </p>
+
+        <!-- Natural Language / Course Search Bar -->
+        <div class="hero-quick-search">
+          <div class="search-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <input type="text" id="main-search-input" placeholder="Search by course code (e.g. ACCT 2101, CIS 1068) or item..." onkeyup="handleSearchKey(event)">
+          <button class="quick-search-btn" onclick="executeSearch()">Find on Campus</button>
+        </div>
+      </div>
+
+      <!-- Right Card: Live Sustainability & Savings Ticker -->
+      <div class="hero-feature-card">
+        <div class="feature-card-header">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF8596" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Temple Reuse Impact
+          </h3>
+          <span class="feature-badge-live">
+            <span class="pulse-dot"></span> Live Fall '26
+          </span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-number cherry" id="stat-savings">$58,420</div>
+            <div class="stat-label">Saved vs. Bookstore</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number green" id="stat-waste">4,150 kg</div>
+            <div class="stat-label">Dorm Waste Diverted</div>
+          </div>
+        </div>
+
+        <div class="ai-smart-chip-preview">
+          <div class="ai-chip-text">
+            <span>✨</span>
+            <span>OwlVision Copilot analyzes book ISBNs in seconds</span>
+          </div>
+          <button class="ai-chip-action" onclick="openAICopilotModal()">Try Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Scope Hierarchy Filter (Campus > Faculty > Course) -->
+    <section class="scope-navigator" aria-label="Course and Department Filters">
+      <div class="scope-nav-header">
+        <div class="scope-title-area">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--temple-cherry)" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            Academic Course Matching
+          </h2>
+          <p>Filter listings by your enrolled school and specific Temple course codes</p>
+        </div>
+        <div class="scope-quick-pills">
+          <span class="scope-trail-badge" id="active-scope-badge">
+            Main Campus → All Schools → All Courses
+          </span>
+        </div>
+      </div>
+
+      <div class="scope-dropdown-row">
+        <!-- 01 Campus -->
+        <div class="scope-field-group">
+          <label><span class="step-num">1</span> Campus</label>
+          <div class="scope-select-wrap">
+            <select id="select-campus" onchange="onCampusChange()">
+              <option value="Main Campus">Main Campus (Philly)</option>
+              <option value="Health Sciences Center">Health Sciences Center (HSC)</option>
+              <option value="Ambler Campus">Ambler Campus</option>
+            </select>
+            <span class="select-arrow">▼</span>
+          </div>
+        </div>
+
+        <!-- 02 School / College -->
+        <div class="scope-field-group">
+          <label><span class="step-num">2</span> School / College</label>
+          <div class="scope-select-wrap">
+            <select id="select-faculty" onchange="onFacultyChange()">
+              <option value="">All Schools (Campus-wide)</option>
+            </select>
+            <span class="select-arrow">▼</span>
+          </div>
+        </div>
+
+        <!-- 03 Specific Course Code -->
+        <div class="scope-field-group">
+          <label><span class="step-num">3</span> Course Code</label>
+          <div class="scope-select-wrap">
+            <select id="select-course" onchange="onCourseChange()">
+              <option value="">All Course Offerings</option>
+            </select>
+            <span class="select-arrow">▼</span>
+          </div>
+        </div>
+
+        <!-- Reset Button -->
+        <button class="btn-reset-filters" onclick="resetScopeFilters()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Category Carousel Bar -->
+    <section class="categories-bar" id="category-bar">
+      <!-- Populated via JS -->
+    </section>
+
+    <!-- Controls Row: Result Count, Sort, Safe Zones Toggle -->
+    <div class="feed-controls">
+      <div class="feed-stats">
+        <h3 id="feed-results-title">Fresh Campus Finds</h3>
+        <p id="feed-results-count">Loading items from Temple student community...</p>
+      </div>
+
+      <div class="feed-filter-actions">
+        <select class="sort-select" id="sort-select" onchange="onSortChange()">
+          <option value="recommended">Recommended (AI Match)</option>
+          <option value="low-to-high">Price: Low to High</option>
+          <option value="high-to-low">Price: High to Low</option>
+          <option value="biggest-savings">Biggest Bookstore Savings</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Feed Grid -->
+    <section class="products-grid" id="product-grid" aria-live="polite">
+      <!-- Dynamically Rendered Cards -->
+    </section>
+
+    <!-- Safe Meetup Reminder Banner -->
+    <section class="safe-exchange-banner">
+      <div class="safe-banner-info">
+        <div class="safe-shield-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="safe-banner-text">
+          <h4>OwlSafe Exchange Verified Zones</h4>
+          <p>Always meet at one of Temple's 6 designated 24/7 security lobbies (Charles Library, Howard Gittis Student Center, TECH Center, etc.)</p>
+        </div>
+      </div>
+      <button class="btn-explore-safe-map" onclick="openSafeZoneMap()">
+        <span>View Temple Safe-Zones Map</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="temple-owl-mark" style="width:32px;height:32px;">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm-5.5 12c.83-2.33 3-4 5.5-4s4.67 1.67 5.5 4h-11z"/></svg>
+        </div>
+        <div>
+          <strong>OwlReuse 2.0</strong> · Developed for Temple AI App Challenge 2026
+        </div>
+      </div>
+      <div>
+        Made for Temple Owls · Independent student prototype · Not an official university service
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS & DRAWERS ==================== -->
+
+  <!-- 1. PRODUCT DETAIL MODAL -->
+  <div class="modal-backdrop" id="modal-detail">
+    <div class="modal-window">
+      <button class="modal-close-btn" onclick="closeModal('modal-detail')" aria-label="Close">✕</button>
+      <div class="detail-grid" id="modal-detail-content">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. THE SHOWSTOPPER: OwlVision AI Listing Copilot Modal -->
+  <div class="modal-backdrop" id="modal-ai-copilot">
+    <div class="modal-window ai-copilot-window">
+      <button class="modal-close-btn" onclick="closeModal('modal-ai-copilot')" aria-label="Close">✕</button>
+      
+      <div class="ai-copilot-header">
+        <h2>
+          <span>✨</span> OwlVision AI Listing Copilot
+        </h2>
+        <p>Snap or drop an item photo. Our AI identifies textbooks, checks syllabus requirements, and suggests student-friendly market prices.</p>
+      </div>
+
+      <div class="copilot-content">
+        <!-- Left: Upload & Scanning HUD -->
+        <div class="upload-hud-col">
+          <div class="dropzone-box" id="ai-dropzone" onclick="document.getElementById('file-upload-input').click()">
+            <input type="file" id="file-upload-input" style="display:none" accept="image/*" onchange="handleManualUpload(event)">
+            <img id="hud-preview-img" class="dropzone-preview-img" alt="Item preview">
+            <div class="laser-scan-line" id="hud-laser"></div>
+            
+            <div id="dropzone-idle-ui">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--indigo-600)" stroke-width="1.8" style="margin-bottom:8px;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <h5 style="font-size:14px;font-weight:700;color:var(--gray-800);">Upload or Drop Item Photo</h5>
+              <p style="font-size:12px;color:var(--gray-500);margin-top:4px;">JPG, PNG or WebP · Instant AI Extraction</p>
+            </div>
+          </div>
+
+          <!-- 1-Click Demo Presets for Easy Evaluation -->
+          <div>
+            <div class="demo-presets-title">⚡ 1-Click Demo Presets (Challenge Judges):</div>
+            <div class="preset-chips-list">
+              <button class="preset-chip-btn" onclick="runPresetScan(0)">
+                <span>📚 Fox ACCT 2101 Textbook Bundle</span>
+                <span>→ Run AI</span>
+              </button>
+              <button class="preset-chip-btn" onclick="runPresetScan(1)">
+                <span>💻 CST CIS 1068 Java Starter Pack</span>
+                <span>→ Run AI</span>
+              </button>
+              <button class="preset-chip-btn" onclick="runPresetScan(2)">
+                <span>🎧 Sony WH-1000XM4 Noise Canceling</span>
+                <span>→ Run AI</span>
+              </button>
+              <button class="preset-chip-btn" onclick="runPresetScan(3)">
+                <span>🛋️ Temple Ergonomic Dorm Chair</span>
+                <span>→ Run AI</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Telemetry Terminal -->
+          <div class="telemetry-terminal" id="telemetry-log">
+            <div class="log-line">> OwlVision AI Copilot initialized.</div>
+            <div class="log-line">> Awaiting photo input or preset selection...</div>
+          </div>
+        </div>
+
+        <!-- Right: AI-Generated Listing Form -->
+        <form class="copilot-form" id="ai-generated-form" onsubmit="publishListing(event)">
+          <div class="form-field">
+            <label>Item Title (AI Generated)</label>
+            <input type="text" id="ai-title" required placeholder="e.g. Accounting Fundamentals 4th Edition">
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-field">
+              <label>Target School / Faculty</label>
+              <select id="ai-faculty">
+                <option value="Fox School of Business">Fox School of Business</option>
+                <option value="College of Science & Technology">College of Science & Technology</option>
+                <option value="College of Liberal Arts">College of Liberal Arts</option>
+                <option value="Tyler School of Art & Architecture">Tyler School of Art & Architecture</option>
+                <option value="">Campus-Wide / Everyday Item</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label>Course Code</label>
+              <input type="text" id="ai-course" placeholder="e.g. ACCT 2101">
+            </div>
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-field">
+              <label>Category</label>
+              <select id="ai-category">
+                <option>Textbooks & Study</option>
+                <option>Tech & Electronics</option>
+                <option>Dorm & Furniture</option>
+                <option>Lab Gear & Tools</option>
+                <option>Campus Transit</option>
+                <option>Owl Apparel</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label>Condition Assessment</label>
+              <select id="ai-condition">
+                <option>Like New</option>
+                <option>Good (Minor Notes/Highlights)</option>
+                <option>Fair (Fully Usable)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Listing Description (AI Drafted)</label>
+            <textarea id="ai-description" placeholder="AI-generated description detailing wear, edition, and syllabus relevance..."></textarea>
+          </div>
+
+          <!-- Smart Price Valuation Engine -->
+          <div class="ai-price-widget">
+            <div class="ai-price-widget-header">
+              <span>💡 AI Fair Valuation Engine</span>
+              <span id="price-savings-calc" style="color:var(--emerald-600);">Bookstore: $148 | 76% Savings</span>
+            </div>
+            <div class="ai-price-slider-row">
+              <input type="range" id="ai-price-slider" min="5" max="250" value="35" oninput="updateSliderPrice(this.value)">
+              <div class="ai-price-display" id="ai-price-val">$35</div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Designated Safe Pickup Zone</label>
+            <select id="ai-safe-spot">
+              <option>Charles Library 1st Floor Security Desk</option>
+              <option>Howard Gittis Student Center Information Desk</option>
+              <option>TECH Center Welcome Station (24/7)</option>
+              <option>Alter Hall (Fox Business) Atrium</option>
+              <option>SERC (Science & Tech) Main Lobby</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-publish-listing">
+            <span>🚀 Publish Verified Listing to OwlReuse</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. SAFE ZONE INTERACTIVE MAP MODAL -->
+  <div class="modal-backdrop" id="modal-safe-map">
+    <div class="modal-window safe-map-window">
+      <button class="modal-close-btn" onclick="closeModal('modal-safe-map')" aria-label="Close">✕</button>
+      
+      <div class="safe-map-header">
+        <h2>
+          <span>🛡️</span> Temple Campus Safe Exchange Zones
+        </h2>
+        <p>Verified, video-monitored campus meeting points with 24/7 staff and direct emergency line coverage.</p>
+      </div>
+
+      <div class="map-container-mock">
+        <!-- SVG Vector Map Canvas Representing Temple Main Campus -->
+        <svg class="map-svg-canvas" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background Grid & Roads -->
+          <rect width="800" height="400" fill="#E2E8F0"/>
+          
+          <!-- Broad Street (Vertical Main Arterial) -->
+          <rect x="220" y="0" width="60" height="400" fill="#CBD5E1"/>
+          <line x1="250" y1="0" x2="250" y2="400" stroke="#FFFFFF" stroke-dasharray="10,10" stroke-width="2"/>
+          <text x="235" y="30" fill="#64748B" font-size="10" font-weight="700" transform="rotate(90, 235, 30)">BROAD STREET</text>
+
+          <!-- Liacouras Walk (Pedestrian Walkway) -->
+          <rect x="340" y="40" width="24" height="320" fill="#E9D5FF" opacity="0.8"/>
+          <text x="355" y="180" fill="#7E22CE" font-size="10" font-weight="700" transform="rotate(90, 355, 180)">LIACOURAS WALK</text>
+
+          <!-- Montgomery Ave (Horizontal) -->
+          <rect x="0" y="240" width="800" height="34" fill="#CBD5E1"/>
+          <line x1="0" y1="257" x2="800" y2="257" stroke="#FFFFFF" stroke-dasharray="10,10" stroke-width="2"/>
+          <text x="60" y="252" fill="#64748B" font-size="10" font-weight="700">MONTGOMERY AVE</text>
+
+          <!-- Polett Walk (East-West Pedestrian Mall) -->
+          <rect x="0" y="110" width="800" height="26" fill="#FEF08A" opacity="0.8"/>
+          <text x="520" y="127" fill="#854D0E" font-size="10" font-weight="700">POLETT WALK</text>
+
+          <!-- Campus Buildings -->
+          <!-- Charles Library -->
+          <rect x="420" y="40" width="110" height="60" rx="8" fill="#9D2235" opacity="0.85"/>
+          <text x="440" y="75" fill="#FFFFFF" font-size="11" font-weight="700">Charles Library</text>
+
+          <!-- Alter Hall (Fox) -->
+          <rect x="380" y="150" width="110" height="70" rx="8" fill="#1E293B"/>
+          <text x="405" y="190" fill="#FFFFFF" font-size="11" font-weight="700">Alter Hall (Fox)</text>
+
+          <!-- Howard Gittis Student Center -->
+          <rect x="100" y="150" width="100" height="70" rx="8" fill="#047857"/>
+          <text x="110" y="190" fill="#FFFFFF" font-size="10" font-weight="700">Student Center</text>
+
+          <!-- TECH Center -->
+          <rect x="550" y="150" width="110" height="70" rx="8" fill="#2563EB"/>
+          <text x="575" y="190" fill="#FFFFFF" font-size="11" font-weight="700">TECH Center</text>
+
+          <!-- Morgan Hall -->
+          <rect x="100" y="290" width="100" height="70" rx="8" fill="#B91C1C"/>
+          <text x="118" y="330" fill="#FFFFFF" font-size="11" font-weight="700">Morgan Hall</text>
+
+          <!-- SERC -->
+          <rect x="550" y="40" width="110" height="60" rx="8" fill="#4338CA"/>
+          <text x="585" y="75" fill="#FFFFFF" font-size="11" font-weight="700">SERC (CST)</text>
+        </svg>
+
+        <!-- Interactive Pins -->
+        <button class="map-pin-btn active" style="top:20%;left:60%;" onclick="selectSafeSpot(0)">
+          <span>📍</span> Charles Library (24/7 Desk)
+        </button>
+        <button class="map-pin-btn" style="top:48%;left:20%;" onclick="selectSafeSpot(1)">
+          <span>📍</span> Student Center (Info Desk)
+        </button>
+        <button class="map-pin-btn" style="top:48%;left:75%;" onclick="selectSafeSpot(2)">
+          <span>📍</span> TECH Center (Lobby Security)
+        </button>
+        <button class="map-pin-btn" style="top:48%;left:54%;" onclick="selectSafeSpot(3)">
+          <span>📍</span> Alter Hall Atrium
+        </button>
+      </div>
+
+      <!-- Selected Safe Spot Info Card -->
+      <div class="safe-spot-details-panel" id="safe-spot-card">
+        <div class="spot-info-left">
+          <h5 id="safe-spot-title">Charles Library · 1st Floor Security Desk</h5>
+          <p id="safe-spot-desc">Continuous uniformed Allied Universal guard presence, HD CCTV coverage, high student foot traffic, public Wi-Fi.</p>
+        </div>
+        <div class="spot-amenities">
+          <span>✓ 24/7 Access</span>
+          <span>✓ CCTV Monitored</span>
+          <span>✓ Emergency Phone 10ft</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. LIVE IN-APP SELLER MESSENGER DRAWER -->
+  <div class="messenger-drawer" id="seller-drawer">
+    <div class="drawer-header">
+      <div class="drawer-seller-header">
+        <div class="drawer-seller-avatar" id="drawer-seller-initials">JK</div>
+        <div>
+          <h5 style="font-size:14px;font-weight:700;" id="drawer-seller-name">Jordan K.</h5>
+          <span style="font-size:11px;color:var(--emerald-600);font-weight:700;">● Online · Fox School '26</span>
+        </div>
+      </div>
+      <button class="modal-close-btn" style="position:static;" onclick="closeSellerDrawer()">✕</button>
+    </div>
+
+    <div class="drawer-item-summary">
+      <img id="drawer-item-img" class="summary-thumbnail" src="" alt="Item thumbnail">
+      <div class="summary-text">
+        <h6 id="drawer-item-title">Principles of Accounting Textbook</h6>
+        <p id="drawer-item-price">$35 · Charles Library Meetup</p>
+      </div>
+    </div>
+
+    <div class="drawer-chat-feed" id="drawer-chat-feed">
+      <div class="chat-bubble bot">
+        Hi Johnny! Thanks for your interest in my listing. I'm usually around campus between classes. When are you free to meet?
+      </div>
+    </div>
+
+    <!-- AI Suggested Quick Replies -->
+    <div class="drawer-quick-replies">
+      <div class="quick-reply-label">✨ AI Smart Replies</div>
+      <div class="quick-reply-options">
+        <button class="btn-quick-reply" onclick="sendQuickReply('Can we meet today at Charles Library around 3:30 PM?')">
+          Meet at Library 3:30 PM
+        </button>
+        <button class="btn-quick-reply" onclick="sendQuickReply('Would you take $30 if I pick it up this afternoon?')">
+          Propose $30 offer
+        </button>
+        <button class="btn-quick-reply" onclick="sendQuickReply('Does this include the syllabus review exam sheets?')">
+          Ask about exam sheets
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-input-area">
+      <input type="text" id="drawer-input" placeholder="Type your message..." onkeypress="handleDrawerInput(event)">
+      <button class="drawer-send-btn" onclick="sendCustomMessage()">Send</button>
+    </div>
+  </div>
+
+  <!-- 5. FLOATING OWLBOT AI ASSISTANT -->
+  <div class="owlbot-floating-trigger" onclick="toggleOwlBot()" title="Chat with OwlBot AI Assistant">
+    <div class="owlbot-avatar-circle">🦉</div>
+    <div class="owlbot-label">Ask OwlBot AI</div>
+  </div>
+
+  <div class="owlbot-chat-window" id="owlbot-chat">
+    <div class="owlbot-chat-header">
+      <div class="owlbot-header-info">
+        <div class="owlbot-avatar-circle" style="width:28px;height:28px;font-size:14px;">🦉</div>
+        <div>
+          <h4>OwlBot Campus AI</h4>
+          <p>Trained on Temple Catalog & Resale Trends</p>
+        </div>
+      </div>
+      <button onclick="toggleOwlBot()" style="color:white;font-size:18px;">✕</button>
+    </div>
+
+    <div class="owlbot-messages-area" id="owlbot-feed">
+      <div class="chat-bubble bot">
+        Hey Johnny! 🦉 I'm your Temple AI assistant. What courses are you taking next semester, or what items do you need for campus?
+      </div>
+    </div>
+
+    <div class="owlbot-quick-prompts">
+      <button class="quick-prompt-chip" onclick="askOwlBotPrompt('Find books for Fox ACCT 2101')">
+        📚 Books for ACCT 2101
+      </button>
+      <button class="quick-prompt-chip" onclick="askOwlBotPrompt('Find CST CIS 1068 materials')">
+        💻 CIS 1068 Kit
+      </button>
+      <button class="quick-prompt-chip" onclick="askOwlBotPrompt('What dorm essentials are under $25?')">
+        🛋️ Dorm items &lt; $25
+      </button>
+    </div>
+
+    <div class="owlbot-input-bar">
+      <input type="text" id="owlbot-user-input" placeholder="Ask about textbooks, prices, safety..." onkeypress="handleOwlBotKey(event)">
+      <button class="owlbot-send-btn" onclick="sendOwlBotMessage()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-shelf"></div>
+
+  <!-- Confetti Canvas for Celebrations -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // --- TEMPLE ACADEMIC CATALOG TAXONOMY ---
+    const academicCatalog = {
+      'Main Campus': {
+        'Fox School of Business': [
+          'ACCT 2101 - Principles of Accounting',
+          'MKTG 2101 - Marketing Principles',
+          'FIN 3101 - Financial Management',
+          'MIS 2101 - Digital Business Innovation'
+        ],
+        'College of Science & Technology': [
+          'CIS 1068 - Program Design & Java',
+          'CHEM 1031 - General Chemistry I',
+          'BIOL 1111 - General Biology I',
+          'MATH 1041 - Calculus I'
+        ],
+        'College of Liberal Arts': [
+          'PSY 1001 - Introduction to Psychology',
+          'ENG 0802 - Analytical Reading & Writing',
+          'HIST 1101 - World History Since 1500',
+          'ECON 1101 - Macroeconomic Principles'
+        ],
+        'Tyler School of Art & Architecture': [
+          'ART 1201 - Foundations of Drawing',
+          'DES 1001 - Visual Communication',
+          'ARCH 1101 - Architecture Studio I'
+        ],
+        'Klein College of Media & Communication': [
+          'MSP 1021 - Media and Society',
+          'JRN 1111 - News Writing & Reporting'
+        ]
+      },
+      'Health Sciences Center': {
+        'College of Public Health': [
+          'KINS 1223 - Human Anatomy & Physiology',
+          'PUBH 1101 - Introduction to Public Health'
+        ],
+        'School of Pharmacy': [
+          'PHRM 1001 - Pharmaceutical Sciences',
+          'CHEM 2201 - Organic Chemistry for Healthcare'
+        ]
+      },
+      'Ambler Campus': {
+        'Environmental Design': [
+          'ENVS 1011 - Environmental Sustainability',
+          'HORT 2114 - Landscape Plant Ecology'
+        ]
+      }
+    };
+
+    // --- SEED LISTINGS (EXPANDED & HIGH FIDELITY) ---
+    const defaultSeedItems = [
+      {
+        id: 101,
+        title: 'Principles of Accounting (ACCT 2101) 4th Ed. + Midterm Notes',
+        price: 35,
+        retailPrice: 148,
+        category: 'Textbooks & Study',
+        condition: 'Good',
+        campus: 'Main Campus',
+        faculty: 'Fox School of Business',
+        course: 'ACCT 2101 - Principles of Accounting',
+        location: 'Charles Library 1st Fl',
+        seller: 'Jordan K.',
+        initials: 'JK',
+        time: '32 mins ago',
+        image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80',
+        desc: 'Official textbook for ACCT 2101 at Fox. Minimal pencil notes in chapters 2 & 4. Includes professor review sheets and midterm formula cheatsheet. Saved me in exam 1!',
+        badge: 'Course Verified',
+        verified: true
+      },
+      {
+        id: 102,
+        title: 'Sony WH-1000XM4 Noise Canceling Headphones (Commuter Pack)',
+        price: 85,
+        retailPrice: 348,
+        category: 'Tech & Electronics',
+        condition: 'Like New',
+        campus: 'Main Campus',
+        faculty: '',
+        course: '',
+        location: 'Howard Gittis Student Center',
+        seller: 'Alex T.',
+        initials: 'AT',
+        time: '1 hour ago',
+        image: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80',
+        desc: 'Incredible active noise canceling for study sessions in Charles Library 4th floor quiet area. Includes original USB-C cable and carrying case. Battery holds 28+ hours.',
+        badge: 'Top Pick',
+        verified: true
+      },
+      {
+        id: 103,
+        title: 'Ergonomic High-Back Study Chair (Great for 1940 / Morgan Dorms)',
+        price: 45,
+        retailPrice: 160,
+        category: 'Dorm & Furniture',
+        condition: 'Like New',
+        campus: 'Main Campus',
+        faculty: '',
+        course: '',
+        location: 'Morgan Hall Security Lobby',
+        seller: 'Maya R.',
+        initials: 'MR',
+        time: '2 hours ago',
+        image: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=800&q=80',
+        desc: 'Breathable mesh back with adjustable lumbar support. Fits standard Temple dorm desks perfectly. Moving to an off-campus apartment that is already furnished.',
+        badge: 'Move-Out Deal',
+        verified: true
+      },
+      {
+        id: 104,
+        title: 'CIS 1068 Program Design in Java (Textbook + Coding Exercises)',
+        price: 28,
+        retailPrice: 125,
+        category: 'Textbooks & Study',
+        condition: 'Good',
+        campus: 'Main Campus',
+        faculty: 'College of Science & Technology',
+        course: 'CIS 1068 - Program Design & Java',
+        location: 'SERC Main Lobby',
+        seller: 'Sam L.',
+        initials: 'SL',
+        time: '3 hours ago',
+        image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80',
+        desc: 'Essential for CST freshmen taking Java. Clean pages, no highlights. Includes notes on recursion and polymorphism. Can meet at SERC or TECH Center.',
+        badge: 'Course Verified',
+        verified: true
+      },
+      {
+        id: 105,
+        title: 'General Chemistry 1031 Lab Coat (Size M) + Splash Goggles',
+        price: 18,
+        retailPrice: 58,
+        category: 'Lab Gear & Tools',
+        condition: 'Like New',
+        campus: 'Main Campus',
+        faculty: 'College of Science & Technology',
+        course: 'CHEM 1031 - General Chemistry I',
+        location: 'TECH Center Welcome Station',
+        seller: 'Nina P.',
+        initials: 'NP',
+        time: '4 hours ago',
+        image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
+        desc: 'Temple bookstore approved white cotton lab coat and OSHA-rated impact splash goggles. Washed and sanitized. Why pay $60 at the bookstore when you can grab this for $18?',
+        badge: 'Lab Ready',
+        verified: true
+      },
+      {
+        id: 106,
+        title: 'Trek FX Hybrid Commuter Bicycle (Includes Kryptonite U-Lock)',
+        price: 110,
+        retailPrice: 480,
+        category: 'Campus Transit',
+        condition: 'Good',
+        campus: 'Main Campus',
+        faculty: '',
+        course: '',
+        location: 'Liacouras Walk by Alter Hall',
+        seller: 'Devin H.',
+        initials: 'DH',
+        time: '5 hours ago',
+        image: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=80',
+        desc: 'Lightweight aluminum frame, tuned 21-speed gears, front and rear lights included. Perfect for zipping from 1940 dorm to Tyler Art in 4 minutes.',
+        badge: 'High Demand',
+        verified: true
+      },
+      {
+        id: 107,
+        title: 'Tyler Art Starter Kit: Winsor & Newton Acrylics & Drawing Board',
+        price: 32,
+        retailPrice: 110,
+        category: 'Textbooks & Study',
+        condition: 'Good',
+        campus: 'Main Campus',
+        faculty: 'Tyler School of Art & Architecture',
+        course: 'ART 1201 - Foundations of Drawing',
+        location: 'Tyler School of Art Atrium',
+        seller: 'Chloe V.',
+        initials: 'CV',
+        time: '6 hours ago',
+        image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80',
+        desc: 'Foundation kit for first-year Tyler students. Tubes are 85%+ full, includes wooden drawing board and charcoal pencils. Save big on art supplies.',
+        badge: 'Art Essential',
+        verified: true
+      },
+      {
+        id: 108,
+        title: 'Human Anatomy & Physiology Atlas (Health Sciences Center)',
+        price: 40,
+        retailPrice: 175,
+        category: 'Textbooks & Study',
+        condition: 'Like New',
+        campus: 'Health Sciences Center',
+        faculty: 'College of Public Health',
+        course: 'KINS 1223 - Human Anatomy & Physiology',
+        location: 'Broad & Ontario Campus Center',
+        seller: 'Marcus B.',
+        initials: 'MB',
+        time: '7 hours ago',
+        image: 'https://images.unsplash.com/photo-1532012164546-f432f2e3777f?auto=format&fit=crop&w=800&q=80',
+        desc: 'Full-color photographic dissection atlas. Mint condition. Ideal for nursing, kins, or pre-med students at the HSC campus.',
+        badge: 'HSC Verified',
+        verified: true
+      }
+    ];
+
+    // --- APPLICATION STATE ---
+    let items = [];
+    let savedIds = [];
+    let activeScope = {
+      campus: 'Main Campus',
+      faculty: '',
+      course: ''
+    };
+    let activeCategory = 'All Finds';
+    let searchQuery = '';
+    let currentSort = 'recommended';
+    let activeDrawerItem = null;
+
+    // Categories List
+    const categoriesList = [
+      { name: 'All Finds', icon: '✨' },
+      { name: 'Textbooks & Study', icon: '📚' },
+      { name: 'Tech & Electronics', icon: '💻' },
+      { name: 'Dorm & Furniture', icon: '🛋️' },
+      { name: 'Lab Gear & Tools', icon: '🔬' },
+      { name: 'Campus Transit', icon: '🚲' }
+    ];
+
+    // Safe Spots Directory
+    const safeSpots = [
+      {
+        name: 'Charles Library · 1st Floor Security Desk',
+        desc: 'Continuous uniformed Allied Universal guard presence, HD CCTV coverage, high student foot traffic, public Wi-Fi.',
+        features: ['24/7 Access', 'CCTV Monitored', 'Emergency Blue Light 10ft']
+      },
+      {
+        name: 'Howard Gittis Student Center · Info Desk',
+        desc: 'Located right next to the central staircase and dining concourse. Highly active daytime and evening meeting area.',
+        features: ['Open until 11 PM', 'High Foot Traffic', 'Direct Temple Police line']
+      },
+      {
+        name: 'TECH Center · Welcome Station (24/7)',
+        desc: 'Campus technology hub with biometric/card scanner entrance and permanent security station.',
+        features: ['24/7 Guarded', 'Card-Access Only', 'High Visibility']
+      },
+      {
+        name: 'Alter Hall (Fox School) · Main Atrium',
+        desc: 'Bright multi-story glass atrium on Liacouras Walk with front desk security attendant.',
+        features: ['Fox Central Hub', 'Indoor Seating', 'CCTV Monitored']
+      }
+    ];
+
+    // --- INITIALIZATION ---
+    function initApp() {
+      // Load saved state or seeds
+      try {
+        const storedItems = localStorage.getItem('owlreuse_items_v2');
+        items = storedItems ? JSON.parse(storedItems) : [...defaultSeedItems];
+        
+        const storedSaved = localStorage.getItem('owlreuse_saved_v2');
+        savedIds = storedSaved ? JSON.parse(storedSaved) : [];
+      } catch (e) {
+        items = [...defaultSeedItems];
+        savedIds = [];
+      }
+
+      renderCategoryPills();
+      populateFacultyDropdown();
+      renderFeed();
+      updateSavedBadge();
+    }
+
+    // --- RENDER CATEGORY PILLS ---
+    function renderCategoryPills() {
+      const container = document.getElementById('category-bar');
+      container.innerHTML = categoriesList.map(cat => {
+        const count = cat.name === 'All Finds' 
+          ? items.length 
+          : items.filter(it => it.category === cat.name).length;
+        const isActive = activeCategory === cat.name;
+        return `
+          <button class="cat-pill ${isActive ? 'active' : ''}" onclick="setCategory('${cat.name}')">
+            <span>${cat.icon}</span>
+            <span>${cat.name}</span>
+            <span class="cat-count">(${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderFeed();
+    }
+
+    // --- ACADEMIC DROPDOWN CONTROLLERS ---
+    function populateFacultyDropdown() {
+      const facultySelect = document.getElementById('select-faculty');
+      const campus = activeScope.campus;
+      const faculties = Object.keys(academicCatalog[campus] || {});
+
+      facultySelect.innerHTML = '<option value="">All Schools (Campus-wide)</option>' +
+        faculties.map(f => `<option value="${f}">${f}</option>`).join('');
+
+      populateCourseDropdown();
+    }
+
+    function populateCourseDropdown() {
+      const courseSelect = document.getElementById('select-course');
+      const campus = activeScope.campus;
+      const faculty = activeScope.faculty;
+
+      if (!faculty || !academicCatalog[campus] || !academicCatalog[campus][faculty]) {
+        courseSelect.innerHTML = '<option value="">All Course Offerings</option>';
+        courseSelect.disabled = true;
+        return;
+      }
+
+      courseSelect.disabled = false;
+      const courses = academicCatalog[campus][faculty] || [];
+      courseSelect.innerHTML = '<option value="">All Courses in ' + faculty + '</option>' +
+        courses.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function onCampusChange() {
+      activeScope.campus = document.getElementById('select-campus').value;
+      activeScope.faculty = '';
+      activeScope.course = '';
+      document.getElementById('active-campus-label').textContent = activeScope.campus;
+      populateFacultyDropdown();
+      updateScopeBadge();
+      renderFeed();
+      showToast('Switched to ' + activeScope.campus);
+    }
+
+    function onFacultyChange() {
+      activeScope.faculty = document.getElementById('select-faculty').value;
+      activeScope.course = '';
+      populateCourseDropdown();
+      updateScopeBadge();
+      renderFeed();
+    }
+
+    function onCourseChange() {
+      activeScope.course = document.getElementById('select-course').value;
+      updateScopeBadge();
+      renderFeed();
+    }
+
+    function resetScopeFilters() {
+      activeScope = { campus: 'Main Campus', faculty: '', course: '' };
+      document.getElementById('select-campus').value = 'Main Campus';
+      document.getElementById('select-faculty').value = '';
+      document.getElementById('select-course').value = '';
+      document.getElementById('main-search-input').value = '';
+      searchQuery = '';
+      populateFacultyDropdown();
+      updateScopeBadge();
+      renderFeed();
+      showToast('Filters reset to campus-wide finds');
+    }
+
+    function updateScopeBadge() {
+      const trail = [
+        activeScope.campus,
+        activeScope.faculty || 'All Schools',
+        activeScope.course ? activeScope.course.split(' - ')[0] : 'All Courses'
+      ].join(' → ');
+      document.getElementById('active-scope-badge').textContent = trail;
+    }
+
+    // --- SEARCH & SORT CONTROLLERS ---
+    function handleSearchKey(e) {
+      if (e.key === 'Enter') executeSearch();
+    }
+
+    function executeSearch() {
+      searchQuery = document.getElementById('main-search-input').value.trim();
+      renderFeed();
+      if (searchQuery) {
+        showToast(`Searching for "${searchQuery}"`);
+      }
+    }
+
+    function onSortChange() {
+      currentSort = document.getElementById('sort-select').value;
+      renderFeed();
+    }
+
+    // --- MAIN FEED RENDERING ---
+    function renderFeed() {
+      const grid = document.getElementById('product-grid');
+      let filtered = items.filter(item => {
+        // Campus filter
+        if (item.campus && item.campus !== activeScope.campus) return false;
+        // Faculty filter
+        if (activeScope.faculty && item.faculty && item.faculty !== activeScope.faculty) return false;
+        // Course filter
+        if (activeScope.course && item.course && item.course !== activeScope.course) return false;
+        // Category filter
+        if (activeCategory !== 'All Finds' && item.category !== activeCategory) return false;
+        // Search query
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const matchTitle = item.title.toLowerCase().includes(q);
+          const matchCourse = (item.course || '').toLowerCase().includes(q);
+          const matchDesc = (item.desc || '').toLowerCase().includes(q);
+          const matchFaculty = (item.faculty || '').toLowerCase().includes(q);
+          if (!matchTitle && !matchCourse && !matchDesc && !matchFaculty) return false;
+        }
+        return true;
+      });
+
+      // Sorting
+      if (currentSort === 'low-to-high') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (currentSort === 'high-to-low') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (currentSort === 'biggest-savings') {
+        filtered.sort((a, b) => (b.retailPrice - b.price) - (a.retailPrice - a.price));
+      } else if (currentSort === 'newest') {
+        filtered.sort((a, b) => b.id - a.id);
+      }
+
+      // Update Counts
+      document.getElementById('feed-results-count').textContent = 
+        `${filtered.length} verified listings available near you`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1;text-align:center;padding:60px 20px;background:#FFFFFF;border:1px dashed var(--gray-300);border-radius:18px;">
+            <div style="font-size:38px;margin-bottom:12px;">🦉</div>
+            <h4 style="font-size:18px;font-weight:800;color:var(--gray-900);margin-bottom:6px;">No campus finds match this filter</h4>
+            <p style="font-size:13px;color:var(--gray-500);margin-bottom:18px;">Try clearing specific course codes or searching campus-wide.</p>
+            <button class="btn-reset-filters" style="display:inline-flex;" onclick="resetScopeFilters()">Clear Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isSaved = savedIds.includes(item.id);
+        const savingsPct = item.retailPrice ? Math.round(((item.retailPrice - item.price) / item.retailPrice) * 100) : 0;
+        
+        return `
+          <article class="product-card" onclick="openDetailModal(${item.id})">
+            <div class="card-photo-wrapper">
+              <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'300\' fill=\'%23CBD5E1\'><rect width=\'400\' height=\'300\'/><text x=\'200\' y=\'150\' text-anchor=\'middle\' fill=\'%2364748B\' font-size=\'20\'>Temple Find</text></svg>'">
+              
+              <div class="card-badges-top">
+                <span class="badge-condition">${item.condition}</span>
+                ${item.course ? `<span class="badge-ai-verified">⚡ ${item.course.split(' - ')[0]}</span>` : ''}
+                ${item.badge ? `<span class="badge-deal">${item.badge}</span>` : ''}
+              </div>
+
+              <button class="btn-heart-save ${isSaved ? 'saved' : ''}" onclick="toggleSaveItem(event, ${item.id})" aria-label="Save listing">
+                <svg viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="card-body">
+              <div class="card-academic-tag">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/></svg>
+                <span>${item.faculty || 'Campus-Wide Community'}</span>
+              </div>
+
+              <h4 class="card-title">${item.title}</h4>
+
+              <div class="card-price-row">
+                <div class="price-value">$${item.price}</div>
+                ${savingsPct > 0 ? `<span class="price-retail-compare">Save ${savingsPct}% vs $${item.retailPrice}</span>` : ''}
+              </div>
+
+              <div class="card-footer-meta">
+                <div class="seller-pill">
+                  <div class="seller-dot">${item.initials}</div>
+                  <span>${item.seller}</span>
+                </div>
+                <div class="location-pill">
+                  <span>📍 ${item.location.split(' ')[0]}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // --- WISHLIST & SAVED ITEMS ---
+    function toggleSaveItem(e, id) {
+      e.stopPropagation();
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(x => x !== id);
+        showToast('Removed from saved items');
+      } else {
+        savedIds.push(id);
+        showToast('Added to your saved wishlist ♥');
+      }
+      try {
+        localStorage.setItem('owlreuse_saved_v2', JSON.stringify(savedIds));
+      } catch (err) {}
+      updateSavedBadge();
+      renderFeed();
+    }
+
+    function updateSavedBadge() {
+      document.getElementById('saved-badge').textContent = savedIds.length;
+    }
+
+    function toggleSavedModal() {
+      if (savedIds.length === 0) {
+        showToast('Your saved list is empty! Tap the heart on any item.');
+        return;
+      }
+      // Filter by saved
+      const savedItems = items.filter(it => savedIds.includes(it.id));
+      const totalSavings = savedItems.reduce((acc, it) => acc + (it.retailPrice - it.price), 0);
+      showToast(`Showing ${savedIds.length} saved items (Potential savings: $${totalSavings})`);
+    }
+
+    // --- PRODUCT DETAIL MODAL ---
+    function openDetailModal(id) {
+      const item = items.find(it => it.id === id);
+      if (!item) return;
+
+      const savings = item.retailPrice - item.price;
+      const savingsPct = Math.round((savings / item.retailPrice) * 100);
+
+      const html = `
+        <div class="detail-media-area">
+          <img class="detail-main-img" src="${item.image}" alt="${item.title}">
+          
+          <div class="ai-price-breakdown-card">
+            <div class="breakdown-header">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              AI Campus Valuation Intelligence
+            </div>
+            <div class="price-bars">
+              <div class="price-row-item">
+                <span>Temple Bookstore (New)</span>
+                <strong>$${item.retailPrice}</strong>
+              </div>
+              <div class="price-row-item">
+                <span>Amazon Resale (Used)</span>
+                <strong>$${Math.round(item.retailPrice * 0.65)}</strong>
+              </div>
+              <div class="price-row-item highlight">
+                <span>OwlReuse Student Fair Price</span>
+                <strong>$${item.price} (${savingsPct}% Off)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-info-area">
+          <div class="detail-breadcrumbs">
+            <span>${item.campus}</span>
+            <span>→</span>
+            <span>${item.faculty || 'Campus-Wide'}</span>
+            ${item.course ? `<span>→</span><span>${item.course}</span>` : ''}
+          </div>
+
+          <h2 class="detail-title">${item.title}</h2>
+
+          <div class="detail-price-box">
+            <span class="detail-price">$${item.price}</span>
+            <span class="detail-condition-tag">Condition: ${item.condition}</span>
+            <span class="detail-condition-tag" style="color:var(--emerald-600);background:var(--emerald-50);">
+              Saves $${savings}
+            </span>
+          </div>
+
+          <p class="detail-desc">${item.desc}</p>
+
+          <div class="seller-profile-card">
+            <div class="seller-card-avatar">${item.initials}</div>
+            <div class="seller-card-info">
+              <h5>${item.seller} <span style="color:var(--emerald-600);font-size:12px;">★ 4.9 (14 sales)</span></h5>
+              <p>Temple Owl Verified · Typical response time: ~15 mins</p>
+            </div>
+          </div>
+
+          <div style="background:var(--gray-50);border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:20px;font-size:12px;display:flex;align-items:center;gap:10px;">
+            <span style="font-size:18px;">🛡️</span>
+            <div>
+              <strong>Suggested Safe Exchange Zone:</strong><br>
+              ${item.location} (Temple Police & Allied Security Monitored)
+            </div>
+          </div>
+
+          <div class="detail-actions">
+            <button class="btn-contact-seller" onclick="openSellerDrawerWithItem(${item.id})">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Message Seller</span>
+            </button>
+            <button class="btn-make-offer" onclick="openOfferDrawer(${item.id})">
+              Propose Offer
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modal-detail-content').innerHTML = html;
+      openModal('modal-detail');
+    }
+
+    // --- THE SHOWSTOPPER: OwlVision AI Listing Copilot ---
+    const presetDemos = [
+      {
+        title: 'Principles of Accounting (ACCT 2101) 4th Edition Hardcover',
+        faculty: 'Fox School of Business',
+        course: 'ACCT 2101 - Principles of Accounting',
+        category: 'Textbooks & Study',
+        condition: 'Good (Minor Notes/Highlights)',
+        description: 'Hardcover textbook for Fox ACCT 2101. Light pencil notes in chapters 2, 3, and 6. Includes practice midterm exam review sheet and formula summary card.',
+        retail: 148,
+        price: 35,
+        image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80',
+        safeSpot: 'Charles Library 1st Floor Security Desk'
+      },
+      {
+        title: 'CIS 1068 Program Design & Java Starter Kit (CST)',
+        faculty: 'College of Science & Technology',
+        course: 'CIS 1068 - Program Design & Java',
+        category: 'Textbooks & Study',
+        condition: 'Like New',
+        description: 'Clean textbook for Java programming with Prof. Fiore at SERC. No marks. Includes GitHub lab walkthrough notes for all beginner projects.',
+        retail: 130,
+        price: 30,
+        image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80',
+        safeSpot: 'SERC (Science & Tech) Main Lobby'
+      },
+      {
+        title: 'Sony WH-1000XM4 Noise Cancelling Wireless Headphones',
+        faculty: '',
+        course: '',
+        category: 'Tech & Electronics',
+        condition: 'Like New',
+        description: 'Over-ear headphones in black with carrying case and 3.5mm cord. Essential for blocking out noise on the 3rd floor of Charles Library.',
+        retail: 348,
+        price: 90,
+        image: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80',
+        safeSpot: 'Howard Gittis Student Center Information Desk'
+      },
+      {
+        title: 'Temple High-Back Ergonomic Dorm Desk Chair (Breathable Mesh)',
+        faculty: '',
+        course: '',
+        category: 'Dorm & Furniture',
+        condition: 'Good (Minor Notes/Highlights)',
+        description: 'Comfortable mesh desk chair with adjustable height and tilt lock. Fits standard 1940 and Morgan Hall residence room desks.',
+        retail: 165,
+        price: 45,
+        image: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=800&q=80',
+        safeSpot: 'TECH Center Welcome Station (24/7)'
+      }
+    ];
+
+    function openAICopilotModal() {
+      openModal('modal-ai-copilot');
+    }
+
+    function runPresetScan(index) {
+      const p = presetDemos[index];
+      startAIScanningSimulation(p);
+    }
+
+    function handleManualUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const dummyPreset = {
+          title: 'Custom Uploaded Campus Find (AI Analyzed)',
+          faculty: 'Fox School of Business',
+          course: 'ACCT 2101 - Principles of Accounting',
+          category: 'Textbooks & Study',
+          condition: 'Good (Minor Notes/Highlights)',
+          description: 'AI analyzed photo: Identified course-related academic material. In clean readable condition. Suggested for campus pickup.',
+          retail: 120,
+          price: 32,
+          image: evt.target.result,
+          safeSpot: 'Charles Library 1st Floor Security Desk'
+        };
+        startAIScanningSimulation(dummyPreset);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function startAIScanningSimulation(preset) {
+      const dropzone = document.getElementById('ai-dropzone');
+      const previewImg = document.getElementById('hud-preview-img');
+      const idleUI = document.getElementById('dropzone-idle-ui');
+      const term = document.getElementById('telemetry-log');
+
+      // Visual Scanning HUD Activation
+      idleUI.style.display = 'none';
+      previewImg.src = preset.image;
+      previewImg.style.display = 'block';
+      dropzone.classList.add('scanning');
+
+      term.innerHTML = `
+        <div class="log-line">> Initiating OwlVision Multi-Modal Analysis...</div>
+        <div class="log-line success">> Frame 1: Aspect ratio 4:3, high contrast detected.</div>
+      `;
+
+      setTimeout(() => {
+        term.innerHTML += `
+          <div class="log-line">> OCR Engine: Reading visible text & barcodes...</div>
+          <div class="log-line success">> Identified ISBN / Title Key: "${preset.title.slice(0, 30)}..."</div>
+        `;
+        term.scrollTop = term.scrollHeight;
+      }, 700);
+
+      setTimeout(() => {
+        term.innerHTML += `
+          <div class="log-line">> Temple Knowledge Graph: Matching Course Offerings...</div>
+          <div class="log-line highlight">> Match: ${preset.faculty || 'Campus-Wide Community'}</div>
+        `;
+        term.scrollTop = term.scrollHeight;
+      }, 1400);
+
+      setTimeout(() => {
+        term.innerHTML += `
+          <div class="log-line">> Resale Valuation Engine: Calculating student fair price...</div>
+          <div class="log-line success">> Recommended list: $${preset.price} (Saves ~$${preset.retail - preset.price})</div>
+          <div class="log-line">> Autofilling listing fields with human-in-the-loop oversight.</div>
+        `;
+        term.scrollTop = term.scrollHeight;
+        dropzone.classList.remove('scanning');
+
+        // Populate Form
+        document.getElementById('ai-title').value = preset.title;
+        document.getElementById('ai-faculty').value = preset.faculty;
+        document.getElementById('ai-course').value = preset.course;
+        document.getElementById('ai-category').value = preset.category;
+        document.getElementById('ai-condition').value = preset.condition;
+        document.getElementById('ai-description').value = preset.description;
+        document.getElementById('ai-safe-spot').value = preset.safeSpot;
+        document.getElementById('ai-price-slider').value = preset.price;
+        updateSliderPrice(preset.price, preset.retail);
+
+        showToast('✨ AI successfully analyzed and drafted listing!');
+      }, 2100);
+    }
+
+    function updateSliderPrice(val, retail = 140) {
+      document.getElementById('ai-price-val').textContent = '$' + val;
+      const savings = Math.max(0, retail - val);
+      const pct = Math.round((savings / retail) * 100);
+      document.getElementById('price-savings-calc').textContent = 
+        `Bookstore: $${retail} | ${pct}% Student Savings`;
+    }
+
+    function publishListing(e) {
+      e.preventDefault();
+      const newId = Date.now();
+      const newTitle = document.getElementById('ai-title').value;
+      const newFaculty = document.getElementById('ai-faculty').value;
+      const newCourse = document.getElementById('ai-course').value;
+      const newCategory = document.getElementById('ai-category').value;
+      const newCondition = document.getElementById('ai-condition').value.split(' ')[0];
+      const newDesc = document.getElementById('ai-description').value;
+      const newPrice = Number(document.getElementById('ai-price-slider').value);
+      const newSafeSpot = document.getElementById('ai-safe-spot').value;
+      const imgElem = document.getElementById('hud-preview-img');
+      const newImg = (imgElem.style.display !== 'none' && imgElem.src) 
+        ? imgElem.src 
+        : 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80';
+
+      const newItem = {
+        id: newId,
+        title: newTitle,
+        price: newPrice,
+        retailPrice: Math.round(newPrice * 3.2),
+        category: newCategory,
+        condition: newCondition,
+        campus: activeScope.campus,
+        faculty: newFaculty,
+        course: newCourse,
+        location: newSafeSpot,
+        seller: 'Johnny I.',
+        initials: 'JI',
+        time: 'Just now',
+        image: newImg,
+        desc: newDesc,
+        badge: 'AI Listed',
+        verified: true
+      };
+
+      items.unshift(newItem);
+      try {
+        localStorage.setItem('owlreuse_items_v2', JSON.stringify(items));
+      } catch (err) {}
+
+      closeModal('modal-ai-copilot');
+      renderFeed();
+      renderCategoryPills();
+      fireConfetti();
+      showToast('🎉 Your AI-assisted listing has been published to OwlReuse!');
+    }
+
+    // --- SAFE ZONE MAP INTERACTION ---
+    function openSafeZoneMap() {
+      openModal('modal-safe-map');
+    }
+
+    function selectSafeSpot(index) {
+      const spot = safeSpots[index];
+      document.querySelectorAll('.map-pin-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+      document.getElementById('safe-spot-title').textContent = spot.name;
+      document.getElementById('safe-spot-desc').textContent = spot.desc;
+      showToast('Selected Safe Zone: ' + spot.name.split('·')[0]);
+    }
+
+    // --- LIVE SELLER CHAT DRAWER ---
+    function openSellerDrawerWithItem(id) {
+      closeModal('modal-detail');
+      const item = items.find(it => it.id === id);
+      if (!item) return;
+
+      activeDrawerItem = item;
+      document.getElementById('drawer-seller-initials').textContent = item.initials;
+      document.getElementById('drawer-seller-name').textContent = item.seller;
+      document.getElementById('drawer-item-img').src = item.image;
+      document.getElementById('drawer-item-title').textContent = item.title;
+      document.getElementById('drawer-item-price').textContent = `$${item.price} · ${item.location}`;
+
+      // Reset chat feed
+      document.getElementById('drawer-chat-feed').innerHTML = `
+        <div class="chat-bubble bot">
+          Hi Johnny! 👋 Thanks for reaching out about "<strong>${item.title}</strong>". I have class nearby today. What time works best for you?
+        </div>
+      `;
+
+      document.getElementById('seller-drawer').classList.add('open');
+    }
+
+    function openOfferDrawer(id) {
+      openSellerDrawerWithItem(id);
+      setTimeout(() => {
+        sendQuickReply(`Hey ${activeDrawerItem.seller}! Would you consider $${Math.round(activeDrawerItem.price * 0.85)} if I can meet you at Charles Library today?`);
+      }, 300);
+    }
+
+    function closeSellerDrawer() {
+      document.getElementById('seller-drawer').classList.remove('open');
+    }
+
+    function handleDrawerInput(e) {
+      if (e.key === 'Enter') sendCustomMessage();
+    }
+
+    function sendCustomMessage() {
+      const input = document.getElementById('drawer-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+      input.value = '';
+      appendChatMessage(msg, 'user');
+
+      // Realistic automated seller reply after typing simulation
+      setTimeout(() => {
+        appendChatMessage(`Got it! I can definitely meet you at ${activeDrawerItem.location}. Let me know when you arrive and I'll walk right over from Alter Hall!`, 'bot');
+      }, 1200);
+    }
+
+    function sendQuickReply(msg) {
+      appendChatMessage(msg, 'user');
+      setTimeout(() => {
+        appendChatMessage(`Sounds perfect Johnny! Let's lock in ${activeDrawerItem.location}. See you then!`, 'bot');
+      }, 1200);
+    }
+
+    function appendChatMessage(text, role) {
+      const feed = document.getElementById('drawer-chat-feed');
+      const bubble = document.createElement('div');
+      bubble.className = `chat-bubble ${role}`;
+      bubble.innerHTML = text;
+      feed.appendChild(bubble);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    // --- FLOATING OWLBOT AI ASSISTANT ---
+    function toggleOwlBot() {
+      const win = document.getElementById('owlbot-chat');
+      win.classList.toggle('open');
+      if (win.classList.contains('open')) {
+        document.getElementById('owlbot-user-input').focus();
+      }
+    }
+
+    function handleOwlBotKey(e) {
+      if (e.key === 'Enter') sendOwlBotMessage();
+    }
+
+    function sendOwlBotMessage() {
+      const input = document.getElementById('owlbot-user-input');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      askOwlBotPrompt(q);
+    }
+
+    function askOwlBotPrompt(promptText) {
+      const feed = document.getElementById('owlbot-feed');
+      
+      // User message
+      const userBubble = document.createElement('div');
+      userBubble.className = 'chat-bubble user';
+      userBubble.textContent = promptText;
+      feed.appendChild(userBubble);
+      feed.scrollTop = feed.scrollHeight;
+
+      // Ensure open
+      document.getElementById('owlbot-chat').classList.add('open');
+
+      // AI Simulated Intelligent Reply
+      setTimeout(() => {
+        let reply = '';
+        const lower = promptText.toLowerCase();
+
+        if (lower.includes('acct') || lower.includes('accounting') || lower.includes('fox')) {
+          reply = `I found <strong>1 verified listing</strong> for Fox ACCT 2101! Jordan K. is passing on the 4th Edition textbook with professor formula sheets for <strong>$35</strong> (Bookstore price is $148, saving you 76%). <br><button onclick="openDetailModal(101)" style="margin-top:6px;background:var(--temple-cherry);color:white;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;">View ACCT 2101 Book</button>`;
+        } else if (lower.includes('cis') || lower.includes('java') || lower.includes('cst')) {
+          reply = `For CST CIS 1068, Sam L. listed the Java Program Design starter bundle for <strong>$28</strong> at SERC. It includes code templates and exam walkthroughs.<br><button onclick="openDetailModal(104)" style="margin-top:6px;background:var(--temple-cherry);color:white;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;">View Java Bundle</button>`;
+        } else if (lower.includes('dorm') || lower.includes('chair') || lower.includes('furniture')) {
+          reply = `For dorm setups in 1940 or Morgan Hall, Maya R. has an ergonomic high-back study chair listed for <strong>$45</strong> (saved from move-out).<br><button onclick="openDetailModal(103)" style="margin-top:6px;background:var(--temple-cherry);color:white;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;">View Chair</button>`;
+        } else {
+          reply = `I searched our live campus database. We currently have ${items.length} verified listings across Fox, CST, and Liberal Arts. Would you like me to filter by your specific course syllabus?`;
+        }
+
+        const botBubble = document.createElement('div');
+        botBubble.className = 'chat-bubble bot';
+        botBubble.innerHTML = reply;
+        feed.appendChild(botBubble);
+        feed.scrollTop = feed.scrollHeight;
+      }, 750);
+    }
+
+    // --- PRESENTATION DEMO SHORTCUTS (FOR REVIEWERS) ---
+    function triggerAIDemoScan() {
+      openAICopilotModal();
+      setTimeout(() => {
+        runPresetScan(0);
+      }, 400);
+      showToast('▶ Launched Live AI Photo Copilot Demo');
+    }
+
+    function triggerOwlBotDemo() {
+      document.getElementById('owlbot-chat').classList.add('open');
+      askOwlBotPrompt('Find books for Fox ACCT 2101');
+      showToast('▶ Launched OwlBot AI Course Matcher');
+    }
+
+    function resetDemoData() {
+      try {
+        localStorage.removeItem('owlreuse_items_v2');
+        localStorage.removeItem('owlreuse_saved_v2');
+      } catch (err) {}
+      items = [...defaultSeedItems];
+      savedIds = [];
+      resetScopeFilters();
+      showToast('Demo data restored to clean challenge seed');
+    }
+
+    // --- MODAL HELPERS ---
+    function openModal(id) {
+      document.getElementById(id).classList.add('show');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('show');
+    }
+    function openCampusModal() {
+      openSafeZoneMap();
+    }
+
+    // --- TOAST NOTIFICATIONS ---
+    function showToast(msg) {
+      const shelf = document.getElementById('toast-shelf');
+      const t = document.createElement('div');
+      t.className = 'toast-msg';
+      t.innerHTML = `<span>🦉</span> <span>${msg}</span>`;
+      shelf.appendChild(t);
+      setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transform = 'translateY(10px)';
+        t.style.transition = 'all 0.3s ease';
+        setTimeout(() => t.remove(), 300);
+      }, 3500);
+    }
+
+    // --- CONFETTI CELEBRATION EFFECT ---
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#9D2235', '#4F46E5', '#10B981', '#F59E0B', '#FFFFFF'];
+
+      for (let i = 0; i < 90; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          r: Math.random() * 6 + 2,
+          dx: (Math.random() - 0.5) * 14,
+          dy: (Math.random() - 0.5) * 14 - 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.random() * 10,
+          tiltAngle: Math.random() * Math.PI,
+          life: 100
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+          if (p.life > 0) {
+            alive = true;
+            p.x += p.dx;
+            p.y += p.dy;
+            p.dy += 0.25; // gravity
+            p.life -= 1.2;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+        if (alive) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // Run on load
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
